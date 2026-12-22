@@ -4,6 +4,7 @@ from pathlib import Path
 
 try:
     from dotenv import load_dotenv
+
     base_dir = Path(__file__).resolve().parents[1]
     load_dotenv(dotenv_path=base_dir / ".env", override=False)
 except ImportError:
@@ -20,7 +21,7 @@ class DBConfig:
 
 
 def get_db_config() -> DBConfig:
-   return DBConfig(
+    return DBConfig(
         host=os.getenv("DB_HOST", "127.0.0.1"),
         port=int(os.getenv("DB_PORT", "3307")),
         database=os.getenv("MYSQL_DATABASE", "BooksDB"),
