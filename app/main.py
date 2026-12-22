@@ -1,5 +1,5 @@
 import sys
-import os
+
 
 from app.db import check_connection
 
