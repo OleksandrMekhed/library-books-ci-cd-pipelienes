@@ -1,6 +1,5 @@
 import sys
 
-
 from app.db import check_connection
 
 
