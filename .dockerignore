@@ -1,0 +1,23 @@
+### venv ###
+.venv/
+
+### git ###
+.git/
+
+### idea ###
+.idea/
+
+### pycache ###
+__pycache__/
+
+### .env ###
+.env
+
+### .env.example ###
+.env.example
+
+### sql ###
+sql/
+
+### README.md ###
+README.md
