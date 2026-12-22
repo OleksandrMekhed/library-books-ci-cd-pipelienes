@@ -1,5 +1,6 @@
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
-from typing import Any, Iterator, Sequence
+from typing import Any
 
 import mysql.connector
 from mysql.connector import Error, MySQLConnection
@@ -39,17 +40,15 @@ def transaction() -> Iterator[MySQLConnection]:
 
 
 def fetch_all(query: str, params: Sequence[Any] = ()) -> list[dict[str, Any]]:
-    with get_connection() as conn:
-        with conn.cursor(dictionary=True) as cursor:
-            cursor.execute(query, tuple(params))
-            return list(cursor.fetchall())
+    with get_connection() as conn, conn.cursor(dictionary=True) as cursor:
+        cursor.execute(query, tuple(params))
+        return list(cursor.fetchall())
 
 
 def fetch_one(query: str, params: Sequence[Any] = ()) -> dict[str, Any] | None:
-    with get_connection() as conn:
-        with conn.cursor(dictionary=True) as cursor:
-            cursor.execute(query, tuple(params))
-            return cursor.fetchone()
+    with get_connection() as conn, conn.cursor(dictionary=True) as cursor:
+        cursor.execute(query, tuple(params))
+        return cursor.fetchone()
 
 
 def execute_write(query: str, params: Sequence[Any] = ()) -> int:
