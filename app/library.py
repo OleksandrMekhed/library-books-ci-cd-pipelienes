@@ -2,6 +2,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
+from mysql.connector import IntegrityError
+
+from app.db import execute_write
+
 
 @dataclass
 class Book:
@@ -22,3 +26,24 @@ class Book:
             is_available=bool(row["is_available"]),
             created_at=row["created_at"],
         )
+
+
+class Library:
+    def add_book(self, title: str, author: str, year: int) -> int:
+        title = title.strip()
+        if not title:
+            raise ValueError("Title cannot be empty")
+        author = author.strip()
+        if not author:
+            raise ValueError("Author cannot be empty")
+        if not 0 <= year <= 2100:
+            raise ValueError("Year must be between 0 and 2100")
+
+        try:
+            book_id = execute_write(
+                "INSERT INTO books (title, author, year) VALUES (%s, %s, %s)",
+                (title, author, year),
+            )
+            return book_id
+        except IntegrityError as error:
+            raise ValueError("Book already exists") from error
