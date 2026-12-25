@@ -92,3 +92,14 @@ class Library:
             (book_id,),
         )
         return updated == 1
+
+    def delete_book(self, book_id: int) -> bool:
+        deleted = execute_write(
+            """
+            DELETE FROM books 
+            WHERE book_id = %s 
+              AND is_available = TRUE
+            """,
+            (book_id,),
+        )
+        return deleted == 1
