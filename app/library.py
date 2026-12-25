@@ -16,9 +16,6 @@ class Book:
     is_available: bool
     created_at: datetime
 
-
-
-
     @classmethod
     def from_row(cls, row: dict[str, Any]) -> "Book":
         return cls(
