@@ -4,7 +4,7 @@ from typing import Any
 
 from mysql.connector import IntegrityError
 
-from app.db import execute_write
+from app.db import execute_write, fetch_all
 
 
 @dataclass
@@ -47,3 +47,7 @@ class Library:
             return book_id
         except IntegrityError as error:
             raise ValueError("Book already exists") from error
+
+    def list_books(self) -> list[Book]:
+        rows = fetch_all("SELECT * FROM books ORDER BY book_id ASC ")
+        return [Book.from_row(row) for row in rows]
