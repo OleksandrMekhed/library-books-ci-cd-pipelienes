@@ -68,3 +68,27 @@ class Library:
             (pattern, pattern),
         )
         return [Book.from_row(row) for row in rows]
+
+    def borrow_book(self, book_id: int) -> bool:
+        updated = execute_write(
+            """
+            UPDATE books
+            SET is_available = FALSE
+            WHERE book_id = %s
+            AND is_available = TRUE
+            """,
+            (book_id,),
+        )
+        return updated == 1
+
+    def return_book(self, book_id: int) -> bool:
+        updated = execute_write(
+            """
+            UPDATE books
+            SET is_available = TRUE
+            WHERE book_id = %s
+            AND is_available = FALSE    
+            """,
+            (book_id,),
+        )
+        return updated == 1
