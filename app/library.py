@@ -4,7 +4,7 @@ from typing import Any
 
 from mysql.connector import IntegrityError
 
-from app.db import execute_write, fetch_all
+from app.db import execute_write, fetch_all, fetch_one
 
 
 @dataclass
@@ -51,3 +51,9 @@ class Library:
     def list_books(self) -> list[Book]:
         rows = fetch_all("SELECT * FROM books ORDER BY book_id ASC ")
         return [Book.from_row(row) for row in rows]
+
+    def get_book(self, book_id: int) -> Book | None:
+        row = fetch_one("SELECT * FROM books WHERE book_id = %s", (book_id,))
+        if row is None:
+            return None
+        return Book.from_row(row)
