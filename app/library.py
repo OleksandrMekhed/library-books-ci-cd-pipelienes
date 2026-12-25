@@ -57,3 +57,14 @@ class Library:
         if row is None:
             return None
         return Book.from_row(row)
+
+    def find_books(self, text: str) -> list[Book]:
+        text = text.strip()
+        if not text:
+            raise ValueError("Text cannot be empty")
+        pattern = f"%{text}%"
+        rows = fetch_all(
+            "SELECT * FROM books WHERE title LIKE %s OR author LIKE %s",
+            (pattern, pattern),
+        )
+        return [Book.from_row(row) for row in rows]
