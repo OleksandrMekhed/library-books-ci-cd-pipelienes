@@ -20,7 +20,27 @@ def show_books(library: Library) -> None:
         print_book(book)
 
 
-def run_menu():
+def ask_book_id() -> int | None:
+    number = input("Enter book ID: ")
+    try:
+        return int(number)
+    except ValueError:
+        print("ID must be a number")
+        return None
+
+
+def show_one_book(library: Library) -> None:
+    book_id = ask_book_id()
+    if book_id is None:
+        return
+    book = library.get_book(book_id)
+    if book is None:
+        print("Book not found")
+    else:
+        print_book(book)
+
+
+def run_menu() -> None:
     library = Library()
     while True:
         print("*" * 30)
@@ -37,6 +57,8 @@ def run_menu():
         choice = input("Enter your choice: ").strip()
         if choice == "1":
             show_books(library)
+        elif choice == "2":
+            show_one_book(library)
         elif choice == "0":
             print("Bye!")
             break
