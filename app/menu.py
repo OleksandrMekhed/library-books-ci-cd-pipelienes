@@ -40,6 +40,20 @@ def show_one_book(library: Library) -> None:
         print_book(book)
 
 
+def find_books_menu(library: Library) -> None:
+    text = input("Enter text to search: ")
+    try:
+        books = library.find_books(text)
+    except ValueError as error:
+        print(error)
+        return
+    if not books:
+        print("No books found")
+    else:
+        for book in books:
+            print_book(book)
+
+
 def run_menu() -> None:
     library = Library()
     while True:
@@ -59,6 +73,8 @@ def run_menu() -> None:
             show_books(library)
         elif choice == "2":
             show_one_book(library)
+        elif choice == "3":
+            find_books_menu(library)
         elif choice == "0":
             print("Bye!")
             break
