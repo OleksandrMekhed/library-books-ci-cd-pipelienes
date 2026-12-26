@@ -54,6 +54,36 @@ def find_books_menu(library: Library) -> None:
             print_book(book)
 
 
+def borrow_book_menu(library: Library) -> None:
+    book_id = ask_book_id()
+    if book_id is None:
+        return
+    borrowed = library.borrow_book(book_id)
+    if borrowed:
+        print("Book borrowed")
+        return
+    book = library.get_book(book_id)
+    if book is None:
+        print("Book not found")
+    else:
+        print("Book is already borrowed")
+
+
+def return_book_menu(library: Library) -> None:
+    book_id = ask_book_id()
+    if book_id is None:
+        return
+    returned = library.return_book(book_id)
+    if returned:
+        print("Book returned")
+        return
+    book = library.get_book(book_id)
+    if book is None:
+        print("Book not found")
+    else:
+        print("Book is already returned")
+
+
 def run_menu() -> None:
     library = Library()
     while True:
@@ -75,6 +105,10 @@ def run_menu() -> None:
             show_one_book(library)
         elif choice == "3":
             find_books_menu(library)
+        elif choice == "4":
+            borrow_book_menu(library)
+        elif choice == "5":
+            return_book_menu(library)
         elif choice == "0":
             print("Bye!")
             break
