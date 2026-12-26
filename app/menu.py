@@ -84,6 +84,46 @@ def return_book_menu(library: Library) -> None:
         print("Book is already returned")
 
 
+def add_book_menu(library: Library) -> None:
+    title = input("Enter book title: ")
+    author = input("Enter book author: ")
+    try:
+        year = int(input("Enter book year: "))
+    except ValueError:
+        print("Year must be a number")
+        return
+    try:
+        book_id = library.add_book(title, author, year)
+    except ValueError as error:
+        print(error)
+        return
+    print(f"Book added with ID: {book_id}")
+
+
+def delete_book_menu(library: Library) -> None:
+    book_id = ask_book_id()
+    if book_id is None:
+        print("Book ID not found")
+        return
+
+    book = library.get_book(book_id)
+    if book is None:
+        print("Book not found")
+        return
+    else:
+        print_book(book)
+    print("Are you sure you want to delete this book? (y/n)")
+    choice = input("Enter your choice: ").strip()
+    if choice == "y":
+        deleted = library.delete_book(book_id)
+        if deleted:
+            print("Book deleted")
+        else:
+            print("Book is borrowed, cannot delete")
+    else:
+        print("Book did not delete")
+
+
 def run_menu() -> None:
     library = Library()
     while True:
@@ -109,6 +149,10 @@ def run_menu() -> None:
             borrow_book_menu(library)
         elif choice == "5":
             return_book_menu(library)
+        elif choice == "6":
+            add_book_menu(library)
+        elif choice == "7":
+            delete_book_menu(library)
         elif choice == "0":
             print("Bye!")
             break
