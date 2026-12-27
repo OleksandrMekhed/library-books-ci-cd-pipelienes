@@ -64,7 +64,7 @@ class Library:
             raise ValueError("Text cannot be empty")
         pattern = f"%{text}%"
         rows = fetch_all(
-            "SELECT * FROM books WHERE title LIKE %s OR author LIKE %s",
+            "SELECT * FROM books WHERE title LIKE %s OR author LIKE %s ORDER BY book_id",
             (pattern, pattern),
         )
         return [Book.from_row(row) for row in rows]
