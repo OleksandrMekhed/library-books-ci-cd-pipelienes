@@ -27,3 +27,8 @@ def library() -> Library:
 
     execute_write("TRUNCATE TABLE books")
     return Library()
+
+
+@pytest.fixture
+def book_id(library) -> int:
+    return library.add_book("Test Book", "Test Author", 2000)
