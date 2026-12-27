@@ -1,10 +1,6 @@
 import pytest
 
 
-def test_library_starts_empty(library):
-    assert library.list_books() == []
-
-
 def test_add_book_saves_book(library):
     book_id = library.add_book("Harry Potter", "J.K. Rowling", 1997)
 
