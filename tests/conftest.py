@@ -3,15 +3,14 @@ from pathlib import Path
 
 import pytest
 
-
 os.environ["DB_HOST"] = "127.0.0.1"
 os.environ["DB_PORT"] = "3308"
 os.environ["MYSQL_DATABASE"] = "library_test"
 os.environ["MYSQL_USER"] = "test"
 os.environ["MYSQL_PASSWORD"] = "test"
 
-from app.db import execute_write  # noqa: E402
-from app.library import Library  # noqa: E402
+from app.db import execute_write
+from app.library import Library
 
 SCHEMA_FILE = Path(__file__).resolve().parents[1] / "sql" / "init" / "01_schema.sql"
 
